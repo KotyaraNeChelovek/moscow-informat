@@ -1,0 +1,413 @@
+!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Москва | Гид по столице</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background-color: #fefcf8;
+      color: #2c2e2a;
+      line-height: 1.4;
+      scroll-behavior: smooth;
+    }
+
+    /* мягкий контейнер */
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 2rem 1.8rem;
+    }
+
+    /* секции: отступы, чистота */
+    section {
+      margin-bottom: 3.5rem;
+    }
+
+    /* заголовки с лёгким стилем */
+    .section-title {
+      font-size: 1.9rem;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.5rem;
+      color: #3a4f3a;
+      border-left: 4px solid #c7b198;
+      padding-left: 1rem;
+    }
+
+    /* главный блок МОСКВА */
+    .hero {
+      background: linear-gradient(105deg, #f4f1ea 0%, #fffaf2 100%);
+      border-radius: 2.5rem;
+      padding: 2.4rem 1.8rem;
+      text-align: center;
+      box-shadow: 0 10px 20px -8px rgba(0,0,0,0.05);
+      transition: all 0.2s ease;
+    }
+    .hero h2 {
+      font-size: 2.4rem;
+      font-weight: 520;
+      color: #2e4a2c;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.6rem;
+    }
+    .hero p {
+      font-size: 1.05rem;
+      color: #596f5a;
+      max-width: 600px;
+      margin: 0 auto;
+      line-height: 1.4;
+    }
+
+    /* О МОСКВЕ — минималистично, карточка без перегруза */
+    .about-card {
+      background: #ffffff;
+      border-radius: 2rem;
+      padding: 1.5rem 1.8rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.03), 0 1px 2px rgba(0,0,0,0.03);
+      border: 1px solid #f1ede5;
+    }
+    .about-card p {
+      margin-bottom: 0.8rem;
+      font-size: 1rem;
+      color: #3a493b;
+    }
+    .fact-list {
+      list-style: none;
+      margin-top: 0.75rem;
+    }
+    .fact-list li {
+      margin: 0.45rem 0;
+      color: #50634b;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .fact-list li::before {
+      content: "—";
+      color: #c7b198;
+      font-weight: 400;
+    }
+
+    /* Куда сходить — сетка карточек с местами, ссылки аккуратно */
+    .places-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.2rem;
+    }
+    .place-card {
+      background: #ffffff;
+      border-radius: 1.8rem;
+      padding: 1.2rem 1.2rem 1.2rem 1.2rem;
+      transition: all 0.2s;
+      border: 1px solid #f0eae2;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+    }
+    .place-card:hover {
+      transform: translateY(-3px);
+      border-color: #dad1c4;
+      box-shadow: 0 12px 20px -12px rgba(0,0,0,0.08);
+    }
+    .place-name {
+      font-size: 1.25rem;
+      font-weight: 530;
+      color: #3a613a;
+      margin-bottom: 0.4rem;
+    }
+    .place-link {
+      display: inline-block;
+      color: #9b7e64;
+      text-decoration: none;
+      font-size: 0.85rem;
+      border-bottom: 1px solid #e2d9cf;
+      margin-top: 0.3rem;
+      transition: color 0.2s;
+    }
+    .place-link:hover {
+      color: #5f7c4a;
+      border-bottom-color: #bfaa93;
+    }
+
+    /* ПОЛЮБУЙСЯ — элегантная сетка, только названия, без описаний */
+    .admire-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.8rem;
+    }
+    .admire-item {
+      background: #ffffff;
+      border-radius: 2rem;
+      overflow: hidden;
+      transition: all 0.25s ease;
+      box-shadow: 0 10px 18px -10px rgba(0,0,0,0.05);
+      border: 1px solid #f1ece3;
+    }
+    .admire-item:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 22px 28px -16px rgba(0,0,0,0.12);
+    }
+    .admire-img {
+      width: 100%;
+      height: 230px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+    .admire-item:hover .admire-img {
+      transform: scale(1.02);
+    }
+    .admire-title {
+      text-align: center;
+      padding: 1rem 0.8rem 1.1rem;
+      font-size: 1.2rem;
+      font-weight: 500;
+      color: #2f5437;
+      background: white;
+      letter-spacing: -0.2px;
+    }
+
+    /* На чем поехать — мягкие кнопки-ссылки */
+    .travel-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1rem;
+      margin: 1.2rem 0 0.2rem;
+    }
+    .travel-btn {
+      background: #f4f1ea;
+      padding: 0.7rem 1.5rem;
+      border-radius: 60px;
+      text-decoration: none;
+      font-weight: 470;
+      color: #3e5a3a;
+      transition: all 0.2s;
+      font-size: 0.95rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid #e7dfd4;
+    }
+    .travel-btn:hover {
+      background: #e8e0d4;
+      color: #2b4527;
+      border-color: #d1c3b2;
+    }
+
+    /* Контакты — минималистичные блоки в ряд */
+    .contacts-wrapper {
+      background: #faf8f4;
+      border-radius: 2rem;
+      padding: 1.4rem 1.2rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 1rem;
+      border: 1px solid #ede8df;
+    }
+    .contact-chip {
+      flex: 1;
+      min-width: 110px;
+      text-align: center;
+      background: #ffffff;
+      border-radius: 2rem;
+      padding: 0.8rem 0.5rem;
+      transition: all 0.15s;
+    }
+    .contact-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      font-weight: 500;
+      color: #9c8976;
+      margin-bottom: 0.3rem;
+    }
+    .contact-value {
+      font-size: 0.95rem;
+      font-weight: 470;
+      color: #3b5a3b;
+    }
+    .contact-value a {
+      color: #3b5a3b;
+      text-decoration: none;
+      border-bottom: 1px dotted #cfc4b6;
+    }
+    .contact-value a:hover {
+      color: #946b42;
+    }
+
+    footer {
+      margin-top: 3rem;
+      text-align: center;
+      font-size: 0.75rem;
+      color: #aeaa9b;
+      border-top: 1px solid #ece4da;
+      padding-top: 1.8rem;
+    }
+
+    @media (max-width: 700px) {
+      .container {
+        padding: 1.2rem;
+      }
+      .section-title {
+        font-size: 1.65rem;
+      }
+      .hero h2 {
+        font-size: 2rem;
+      }
+      .places-grid {
+        grid-template-columns: 1fr;
+      }
+      .contacts-wrapper {
+        flex-direction: column;
+        align-items: stretch;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <!-- РАЗДЕЛ: МОСКВА -->
+  <section id="moscow">
+    <div class="hero">
+      <h2>Москва</h2>
+      <p>Где дышится историей, а каждый переулок хранит свою легенду. Современный ритм, парки, купола и небоскрёбы.</p>
+    </div>
+  </section>
+
+  <!-- РАЗДЕЛ: О МОСКВЕ (лаконично) -->
+  <section id="about">
+    <h2 class="section-title">О Москве</h2>
+    <div class="about-card">
+      <p>Главный город страны, в котором сочетаются древние кремлёвские стены, авангардные здания и зелёные бульвары. Москва — это не только Красная площадь и Кремль, но и уютные дворики Замоскворечья, футуристические кварталы и бесконечные культурные события.</p>
+      <ul class="fact-list">
+        <li>12 линий метро — подземный музей архитектуры</li>
+        <li>более 160 музеев и выставочных залов</li>
+        <li>парк «Зарядье» с видом на Кремль и плавающим мостом</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- КУДА СХОДИТЬ (не кино, именно места + гиперссылки) -->
+  <section id="places">
+    <h2 class="section-title">Куда сходить</h2>
+    <div class="places-grid">
+      <div class="place-card">
+        <div class="place-name">Большой театр</div>
+        <a class="place-link" href="https://bolshoi.ru" target="_blank" rel="noopener noreferrer">афиша и билеты →</a>
+      </div>
+      <div class="place-card">
+        <div class="place-name">Третьяковская галерея</div>
+        <a class="place-link" href="https://www.tretyakovgallery.ru" target="_blank" rel="noopener noreferrer">экспозиции →</a>
+      </div>
+      <div class="place-card">
+        <div class="place-name">Парк Горького</div>
+        <a class="place-link" href="https://park-gorkogo.com" target="_blank" rel="noopener noreferrer">мероприятия и прогулки →</a>
+      </div>
+      <div class="place-card">
+        <div class="place-name">Арбат</div>
+        <a class="place-link" href="https://www.visit-moscow.ru/arbat" target="_blank" rel="noopener noreferrer">пешеходный маршрут →</a>
+      </div>
+      <div class="place-card">
+        <div class="place-name">Коломенское</div>
+        <a class="place-link" href="https://mgomz.ru" target="_blank" rel="noopener noreferrer">усадьба и парк →</a>
+      </div>
+      <div class="place-card">
+        <div class="place-name">Музей космонавтики</div>
+        <a class="place-link" href="https://kosmo-museum.ru" target="_blank" rel="noopener noreferrer">билеты онлайн →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ПОЛЮБУЙСЯ: ТОЛЬКО НАЗВАНИЯ (храм, москва-сити, вднх) + красивые фото -->
+  <section id="admire">
+    <h2 class="section-title">Полюбуйся</h2>
+    <div class="admire-grid">
+      <!-- 1. Храм Василия Блаженного -->
+      <div class="admire-item">
+        <img class="admire-img" 
+             src="https://azbyka.ru/palomnik/images/thumb/4/47/Храм_Василия_Блаженного3.jpg/450px-Храм_Василия_Блаженного3.jpg" 
+             alt="Храм Василия Блаженного, Москва"
+             onerror="this.onerror=null; this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/6/6c/Saint_Basil%27s_Cathedral_and_the_Red_Square_in_Moscow.jpg/800px-Saint_Basil%27s_Cathedral_and_the_Red_Square_in_Moscow.jpg';">
+        <div class="admire-title">Храм Василия Блаженного</div>
+      </div>
+      <!-- 2. Москва-Сити (современные небоскрёбы) -->
+      <div class="admire-item">
+        <img class="admire-img" 
+             src="https://chip.travel/uploads/blog/i/aTGtz56yBq6992d17e5d4ba.png" 
+             alt="Москва-Сити, деловой центр"
+             onerror="this.onerror=null; this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/Moscow_City_%282020%29.jpg/800px-Moscow_City_%282020%29.jpg';">
+        <div class="admire-title">Москва-Сити</div>
+      </div>
+      <!-- 3. ВДНХ (Выставка достижений) -->
+      <div class="admire-item">
+        <img class="admire-img" 
+             src="https://avatars.mds.yandex.net/i?id=1725d2cf4cec22fe56bd32549df14ff6_l-7054219-images-thumbs&n=13" 
+             alt="ВДНХ, павильоны и фонтан"
+             onerror="this.onerror=null; this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/VDNKh_Moscow_asv2018-01.jpg/800px-VDNKh_Moscow_asv2018-01.jpg';">
+        <div class="admire-title">ВДНХ</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- НА ЧЕМ ПОЕХАТЬ: гиперссылки (РЖД, Аэрофлот, Яндекс карты) -->
+  <section id="transport">
+    <h2 class="section-title">На чем поехать</h2>
+    <div class="travel-row">
+      <a class="travel-btn" href="https://www.rzd.ru" target="_blank" rel="noopener noreferrer">🚂 РЖД</a>
+      <a class="travel-btn" href="https://www.aeroflot.ru" target="_blank" rel="noopener noreferrer">✈️ Аэрофлот</a>
+      <a class="travel-btn" href="https://yandex.ru/maps/" target="_blank" rel="noopener noreferrer">🗺️ Яндекс Карты</a>
+    </div>
+    <p style="text-align: center; font-size: 0.8rem; margin-top: 0.8rem; color:#8f9a87;">путешествуйте с комфортом по России и в столице</p>
+  </section>
+
+  <!-- КОНТАКТЫ: макс, макс, тг, почта (без лишних украшений) -->
+  <section id="contacts">
+    <h2 class="section-title">Контакты</h2>
+    <div class="contacts-wrapper">
+      <div class="contact-chip">
+        <div class="contact-label">Макс</div>
+        <div class="contact-value">8-228-666-14-88</div>
+      </div>
+      <div class="contact-chip">
+        <div class="contact-label">Макс</div>
+        <div class="contact-value">Фсб.ru</div>
+      </div>
+      <div class="contact-chip">
+        <div class="contact-label">E-mail</div>
+        <div class="contact-value">fsbrubezopasno@gmail.com</div>
+    </div>
+  </section>
+
+  <footer>
+    <p>вдохновляйся Москвой · историей и ритмом города</p>
+  </footer>
+</div>
+
+<!-- плавная прокрутка якорей -->
+<script>
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      const targetId = this.getAttribute('href');
+      if (targetId === "#" || targetId === "") return;
+      const targetElement = document.querySelector(targetId);
+      if (targetElement) {
+        e.preventDefault();
+        targetElement.scrollIntoView({
+          behavior: 'smooth',
+          block: 'start'
+        });
+      }
+    });
+  });
+</script>
+</body>
+</html>
